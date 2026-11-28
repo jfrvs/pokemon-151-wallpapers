@@ -606,7 +606,7 @@ wheels = [
 ]
 
 [[package]]
-name = "pokewall"
+name = "pokemon-151-wallpaper-studio"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

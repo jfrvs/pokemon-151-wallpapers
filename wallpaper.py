@@ -1,11 +1,11 @@
 """Sprite colorization, color clustering, and space-filling composition."""
 
 import colorsys
-from dataclasses import dataclass
 import io
 import math
-from typing import Any
 import zipfile
+from dataclasses import dataclass
+from typing import Any
 
 from PIL import Image
 
@@ -137,7 +137,7 @@ def transform_color(
     hue_shift: int = 0,
     invert: bool = False,
 ) -> RGBColor:
-    """Applies channel swapping, hue rotation, and inversion to an RGB tuple."""
+    """Applies channel swap, hue rotation, and inversion to an RGB tuple."""
     r, g, b = (
         color[channel_order[0]],
         color[channel_order[1]],

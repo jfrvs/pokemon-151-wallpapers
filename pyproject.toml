@@ -1,7 +1,7 @@
 [project]
-name = "pokewall"
+name = "pokemon-151-wallpaper-studio"
 version = "0.1.0"
-description = "Extract Pokemon Yellow sprites and generate custom wallpapers"
+description = "Create custom 151 Pokemon wallpapers from a Pokemon Yellow ROM"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

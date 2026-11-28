@@ -234,21 +234,17 @@ def decompress_sprite_indices(rom: bytes, offset: int) -> SpriteGrid:
     return canvas
 
 
-def extract_rom_data(
-    rom: bytes,
-    back_sprites: bool = False,
-) -> RomData:
+def extract_rom_data(rom: bytes) -> RomData:
     """Extracts 2-bit index grids and GBC palettes for all 151 Pokemon."""
     base_stats_offset = find_base_stats_offset(rom)
     dex_to_internal = get_internal_index_map(rom)
     palettes = extract_pokemon_palettes(rom)
     sprites: dict[int, SpriteGrid] = {}
-    ptr_slice = slice(0x0D, 0x0F) if back_sprites else slice(0x0B, 0x0D)
 
     for dex_num in range(1, 152):
         h_off = base_stats_offset + (dex_num - 1) * HEADER_SIZE
         header = rom[h_off : h_off + HEADER_SIZE]
-        ptr = struct.unpack("<H", header[ptr_slice])[0]
+        ptr = struct.unpack("<H", header[0x0B:0x0D])[0]
 
         internal_id = dex_to_internal[dex_num]
         bank = get_sprite_bank(internal_id)
