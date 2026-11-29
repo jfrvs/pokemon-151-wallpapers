@@ -13,7 +13,8 @@ An interactive **Streamlit** application for extracting all 151 Generation 1 spr
   - [Prerequisites](#prerequisites)
   - [Option 1: Using `uv` (Recommended)](#option-1-using-uv-recommended)
   - [Option 2: Using Standard `venv` & `pip`](#option-2-using-standard-venv--pip)
-  - [Linting & Formatting](#linting--formatting)
+  - [Linting, Formatting & Tests](#linting-formatting--tests)
+  - [CI & Streamlit Community Cloud Deployment](#ci--streamlit-community-cloud-deployment)
 - [Project Structure](#project-structure)
 - [Sprite & Palette Extraction Architecture](#sprite--palette-extraction-architecture)
   - [Signature-Based ROM Discovery](#signature-based-rom-discovery)
@@ -102,14 +103,23 @@ streamlit run main.py
 | Runtime | `numpy` | `>=2.0.0` | Vectorized pixel-art scaling (`Scale2x`, `hq2x`, `xBR2x`) |
 | Dev | `ruff` | `>=0.8.0` | Linting and code formatting |
 
-### Linting & Formatting
+### Linting, Formatting & Tests
 
 Ruff is configured in `pyproject.toml` (`line-length = 79`, `target-version = "py312"`, rules `E`, `F`, `I`, `W`, `UP`, `B`):
 
 ```bash
+# Lint and check formatting
 uv run ruff check .
 uv run ruff format --check .
+
+# Run the unit and end-to-end test suite
+uv run python -m unittest discover -s tests -v
 ```
+
+### CI & Streamlit Community Cloud Deployment
+
+- **GitHub Actions (`.github/workflows/ci.yml`):** Runs automatically on pushes and pull requests to `main` (and via manual dispatch), executing `ruff check .`, `ruff format --check .`, and the full `unittest` suite on `ubuntu-latest` with a 5-minute timeout and concurrency cancellation.
+- **Streamlit Community Cloud:** Deploy directly from `main` on [share.streamlit.io](https://share.streamlit.io) by selecting this repository, branch `main`, and main file path `main.py`. Streamlit Community Cloud reads `uv.lock` natively and automatically redeploys whenever commits land on `main`.
 
 ---
 
@@ -117,10 +127,18 @@ uv run ruff format --check .
 
 ```text
 pokemon-151-wallpapers/
+├── .github/
+│   └── workflows/
+│       └── ci.yml    # GitHub Actions workflow (Ruff lint/format + unit tests)
 ├── main.py           # 5-step Streamlit wizard UI, state management, and caching
 ├── extractor.py      # ROM signature discovery, bitstream decompression, palette decoding
 ├── wallpaper.py      # Colorization, color transforms, hue clustering, layout & ZIP/PNG export
 ├── filters.py        # Reorderable post-processing filter pipeline & vectorized scalers
+├── tests/            # Unit & Streamlit AppTest suites for all modules
+│   ├── test_extractor.py
+│   ├── test_wallpaper.py
+│   ├── test_filters.py
+│   └── test_app.py
 ├── pyproject.toml    # Project metadata, dependencies, and Ruff configuration
 ├── uv.lock           # Locked uv dependency tree
 ├── .python-version   # Python 3.12 pin
